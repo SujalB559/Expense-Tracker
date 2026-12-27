@@ -148,14 +148,14 @@ export default function Transactions({
     if (filtered.length === 0) return;
     const period = getExportPeriodLabel();
     exportTransactionsToExcel(filtered, {
-      filename: `expense-tracker-${period}.xlsx`,
+      filename: `finora-${period}.xlsx`,
     });
   };
 
   const handleExportAll = () => {
     if (transactions.length === 0) return;
     exportTransactionsToExcel(transactions, {
-      filename: "expense-tracker-all-transactions.xlsx",
+      filename: "finora-all-transactions.xlsx",
     });
   };
 

@@ -95,7 +95,7 @@ export default function CheckEmail() {
           <div className="mt-6 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4 text-xs text-slate-600 dark:text-slate-300 space-y-2.5">
             <div className="flex items-start gap-2.5">
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">1.</span>
-              <span>Open the verification email sent from <strong>Expense Tracker</strong>.</span>
+              <span>Open the verification email sent from <strong>Finora</strong>.</span>
             </div>
             <div className="flex items-start gap-2.5">
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">2.</span>
@@ -222,7 +222,7 @@ export default function CheckEmail() {
 
         {/* Footer info */}
         <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
-          Expense Tracker · Built for Nepal (NPR · Rs.)
+          Finora · Built for Nepal (NPR · Rs.)
         </p>
       </div>
     </div>

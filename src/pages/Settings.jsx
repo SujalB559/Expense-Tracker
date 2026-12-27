@@ -92,7 +92,7 @@ export default function Settings({
               </div>
               <div className="min-w-0">
                 <span className="block text-sm font-bold text-slate-900 dark:text-white">
-                  {user?.full_name || user?.username || "Expense Tracker User"}
+                  {user?.full_name || user?.username || "Finora User"}
                 </span>
                 <span className="block text-xs text-slate-500 dark:text-slate-400">
                   @{user?.username} · {user?.email}
@@ -249,10 +249,10 @@ export default function Settings({
               रू
             </div>
             <h3 className="mt-3 text-sm font-bold text-white">
-              Built for Nepal
+              About Finora
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-slate-300">
-              Designed for daily expenses in Nepal: Momo, petrol, wifi, groceries, and rent. All numbers formatted in Rs using the South Asian numbering system.
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+              Finora is your personal finance and expense tracker built for daily life in Nepal. It helps you record income, expenses, and savings in Rs., set monthly budgets and category limits, monitor spending with visual analytics, and export monthly or full reports to Excel.
             </p>
           </section>
         </div>
