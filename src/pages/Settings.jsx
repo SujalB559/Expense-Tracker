@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import { useTheme } from "../context/useTheme";
-import { BrandMark, BrandWordmark } from "../components/BrandLogo";
+import { BrandMark } from "../components/BrandLogo";
 
 export default function Settings({
   budget,
@@ -288,6 +288,74 @@ export default function Settings({
                 <p className="mt-0.5 text-[11px] text-slate-400">Monthly & full .xlsx reports</p>
               </div>
             </div>
+          </section>
+
+          {/* How to Use Step-by-Step Guide */}
+          <section className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs sm:p-6">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+              How to Use पैसा Track
+            </h3>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              Quick step-by-step guide to managing your money
+            </p>
+
+            <ol className="mt-4 space-y-3">
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  1
+                </span>
+                <div className="text-xs">
+                  <p className="font-semibold text-slate-800 dark:text-slate-200">
+                    Set Your Monthly Budget
+                  </p>
+                  <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                    Enter your monthly spending limit on the left and save it.
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  2
+                </span>
+                <div className="text-xs">
+                  <p className="font-semibold text-slate-800 dark:text-slate-200">
+                    Add Daily Transactions
+                  </p>
+                  <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                    Click <strong>+ Add Expense</strong> in the sidebar to record income, expenses, or savings in Rs.
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  3
+                </span>
+                <div className="text-xs">
+                  <p className="font-semibold text-slate-800 dark:text-slate-200">
+                    Organize Categories & Limits
+                  </p>
+                  <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                    Open <strong>Categories</strong> to add custom tags or set per-category spending caps.
+                  </p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                  4
+                </span>
+                <div className="text-xs">
+                  <p className="font-semibold text-slate-800 dark:text-slate-200">
+                    Review Analytics & Export Excel
+                  </p>
+                  <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                    Check <strong>Analytics</strong> for charts, or go to <strong>Transactions</strong>, pick a month, and click <strong>Export Excel</strong>.
+                  </p>
+                </div>
+              </li>
+            </ol>
           </section>
         </div>
       </div>
