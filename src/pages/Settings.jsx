@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import { useTheme } from "../context/useTheme";
+import { BrandMark, BrandWordmark } from "../components/BrandLogo";
 
 export default function Settings({
   budget,
@@ -244,16 +245,49 @@ export default function Settings({
             </button>
           </section>
 
-          <section className="rounded-2xl bg-slate-900 dark:bg-slate-850 border border-slate-800 p-5 text-white shadow-xs sm:p-6">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500 text-white font-bold text-lg">
-              रू
+          <section className="relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/90 p-5 text-white shadow-md sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <BrandMark size="md" />
+                <div>
+                  <h3 className="text-base font-bold tracking-tight text-white">
+                    <span className="text-white">पैसा</span>{" "}
+                    <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+                      Track
+                    </span>
+                  </h3>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300/90">
+                    Nepal · NPR (Rs.)
+                  </span>
+                </div>
+              </div>
+              <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                Personal Finance
+              </span>
             </div>
-            <h3 className="mt-3 text-sm font-bold text-white">
-              About पैसा Track
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-              पैसा Track is your personal finance and expense tracker built for daily life in Nepal. It helps you record income, expenses, and savings in Rs., set monthly budgets and category limits, monitor spending with visual analytics, and export monthly or full reports to Excel.
+
+            <p className="mt-3.5 text-xs leading-relaxed text-slate-300">
+              Your smart money companion built for daily life in Nepal — manage income, expenses, and savings in Nepalese Rupees with South Asian number formatting.
             </p>
+
+            <div className="mt-4 grid grid-cols-2 gap-2.5">
+              <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                <p className="text-[11px] font-semibold text-emerald-300">Daily Tracking</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">Income, expenses & recurring logs</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                <p className="text-[11px] font-semibold text-emerald-300">Smart Budgets</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">Monthly caps & category limits</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                <p className="text-[11px] font-semibold text-emerald-300">Visual Analytics</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">Charts & spending breakdowns</p>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-2.5">
+                <p className="text-[11px] font-semibold text-emerald-300">Excel Export</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">Monthly & full .xlsx reports</p>
+              </div>
+            </div>
           </section>
         </div>
       </div>

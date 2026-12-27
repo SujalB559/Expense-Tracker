@@ -3,6 +3,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import { useTheme } from "../context/useTheme";
 import TransactionForm from "./TransactionForm";
+import { BrandMark, BrandWordmark } from "./BrandLogo";
 
 const navigation = [
   {
@@ -82,18 +83,17 @@ export default function Layout({ children, onAddTransaction, availableCategories
       {/* Desktop Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 md:sticky md:top-0 md:flex md:h-screen">
         {/* Brand */}
-        <div className="flex h-16 items-center justify-between border-b border-slate-100 dark:border-slate-800 px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white shadow-xs">
-              <span className="text-base font-bold">रू</span>
-            </div>
-            <div>
-              <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-white">
-                पैसा Track
-              </span>
-              <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Nepal · NPR (Rs)
-              </span>
+        <div className="flex h-20 items-center border-b border-slate-100 dark:border-slate-800/90 px-5">
+          <div className="flex items-center gap-3.5">
+            <BrandMark size="md" />
+            <div className="min-w-0">
+              <BrandWordmark className="block text-[19px] leading-none" />
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                <span className="text-[11px] font-semibold tracking-wide text-slate-500 dark:text-slate-400">
+                  NEPAL · NPR (Rs.)
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -182,10 +182,8 @@ export default function Layout({ children, onAddTransaction, availableCategories
         {/* Mobile Header */}
         <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-4 backdrop-blur-sm md:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-xs">
-              रू
-            </div>
-            <span className="text-sm font-bold text-slate-900 dark:text-white">पैसा Track</span>
+            <BrandMark size="sm" />
+            <BrandWordmark className="text-sm" />
           </div>
 
           <div className="flex items-center gap-2">

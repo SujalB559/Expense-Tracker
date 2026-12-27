@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
+import { BrandMark, BrandWordmark } from "../components/BrandLogo";
 
 export default function Signup() {
   const [formData, setFormData] = useState({
@@ -89,11 +90,11 @@ export default function Signup() {
 
         {/* Brand Header */}
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-sm">
-            <span className="text-xl font-bold tracking-tight">रू</span>
+          <div className="flex justify-center">
+            <BrandMark size="lg" />
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Create an Account
+            Join <BrandWordmark />
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Start tracking your daily income and expenses in Rs.

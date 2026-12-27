@@ -2,6 +2,7 @@ import { useEffect, useState, useRef } from "react";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
 import { authApi } from "../utils/api";
 import { useAuth } from "../context/useAuth";
+import { BrandMark } from "../components/BrandLogo";
 
 export default function VerifyEmail() {
   const [searchParams] = useSearchParams();
@@ -90,8 +91,8 @@ export default function VerifyEmail() {
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-500/20">
-            <span className="text-2xl font-bold tracking-tight">रू</span>
+          <div className="flex justify-center">
+            <BrandMark size="xl" />
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Email Verification
