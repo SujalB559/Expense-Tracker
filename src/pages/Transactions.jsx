@@ -3,6 +3,7 @@ import TransactionForm from "../components/TransactionForm";
 import TransactionList from "../components/TransactionList";
 import { expenseDefaults, incomeDefaults, savingsDefaults } from "../data/constants";
 import { formatMoney, getAmount } from "../utils/formatters";
+import { exportTransactionsToExcel } from "../utils/exportExcel";
 
 export default function Transactions({
   transactions,
@@ -136,6 +137,28 @@ export default function Transactions({
     setSortBy("date-desc");
   };
 
+  const getExportPeriodLabel = () => {
+    if (monthFilter === "this_month") return thisMonthKey;
+    if (monthFilter === "last_month") return lastMonthKey;
+    if (monthFilter !== "all") return monthFilter;
+    return "all";
+  };
+
+  const handleExportFiltered = () => {
+    if (filtered.length === 0) return;
+    const period = getExportPeriodLabel();
+    exportTransactionsToExcel(filtered, {
+      filename: `expense-tracker-${period}.xlsx`,
+    });
+  };
+
+  const handleExportAll = () => {
+    if (transactions.length === 0) return;
+    exportTransactionsToExcel(transactions, {
+      filename: "expense-tracker-all-transactions.xlsx",
+    });
+  };
+
   return (
     <div className="space-y-5">
       {/* Page Header */}
@@ -149,19 +172,53 @@ export default function Transactions({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            setEditing(null);
-            setShowAddModal(true);
-          }}
-          className="inline-flex items-center gap-1.5 self-start rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-[0.99] sm:self-auto"
-        >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={handleExportFiltered}
+            disabled={filtered.length === 0}
+            title="Download currently filtered transactions as Excel (.xlsx)"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs transition hover:bg-slate-50 dark:hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <svg className="h-4 w-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>
+              {monthFilter === "all" && !hasActiveFilters
+                ? "Export Excel"
+                : `Export (${getExportPeriodLabel()})`}
+            </span>
+          </button>
+
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={handleExportAll}
+              disabled={transactions.length === 0}
+              title="Download all transactions across all months as Excel (.xlsx)"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-xs transition hover:bg-slate-50 dark:hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <svg className="h-4 w-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              <span>Export All</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(null);
+              setShowAddModal(true);
+            }}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-700 active:scale-[0.99]"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" />
           </svg>
-          <span>Add Transaction</span>
-        </button>
+            <span>Add Transaction</span>
+          </button>
+        </div>
       </div>
 
       {/* Filter and Search Bar */}
