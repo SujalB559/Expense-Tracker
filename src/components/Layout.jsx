@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 import { useTheme } from "../context/useTheme";
@@ -59,28 +59,13 @@ export default function Layout({ children, onAddTransaction, availableCategories
   const navigate = useNavigate();
 
   const [showAddModal, setShowAddModal] = useState(false);
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [showLogoutAlert, setShowLogoutAlert] = useState(false);
-
-  const dropdownRef = useRef(null);
 
   const displayName = user?.full_name || user?.username || "My Account";
   const initials = user?.initials || (user?.username ? user.username.slice(0, 2).toUpperCase() : "ET");
 
-  // Close dropdown on click outside
-  useEffect(() => {
-    function handleClickOutside(e) {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setProfileDropdownOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
   const handleLogoutConfirm = () => {
     setShowLogoutAlert(false);
-    setProfileDropdownOpen(false);
     logout();
     navigate("/login");
   };
@@ -147,14 +132,14 @@ export default function Layout({ children, onAddTransaction, availableCategories
           ))}
         </nav>
 
-        {/* User Card with Interactive Profile Dropdown Trigger */}
-        <div className="relative border-t border-slate-100 dark:border-slate-800 p-3" ref={dropdownRef}>
-          <button
-            type="button"
-            onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-            className="flex w-full items-center justify-between rounded-xl p-2 text-left transition hover:bg-slate-100 dark:hover:bg-slate-800"
-          >
-            <div className="flex items-center gap-3 min-w-0">
+        {/* Sidebar Footer: User Info, Theme Toggle & Always-Visible Log Out */}
+        <div className="border-t border-slate-100 dark:border-slate-800 p-3 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-slate-800/60 px-2.5 py-2">
+            <NavLink
+              to="/settings"
+              className="flex items-center gap-2.5 min-w-0 flex-1 rounded-lg p-0.5 transition hover:opacity-80"
+              title="Account Settings"
+            >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-xs font-bold text-emerald-800 dark:text-emerald-300">
                 {initials}
               </div>
@@ -163,75 +148,32 @@ export default function Layout({ children, onAddTransaction, availableCategories
                   {displayName}
                 </span>
                 <span className="block truncate text-[11px] text-slate-500 dark:text-slate-400">
-                  {user?.email || "Personal account"}
+                  {user?.email || `@${user?.username || "account"}`}
                 </span>
               </div>
-            </div>
-            <svg
-              className={`h-4 w-4 text-slate-400 transition-transform ${profileDropdownOpen ? "rotate-180" : ""}`}
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+            </NavLink>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm transition hover:bg-slate-100 dark:hover:bg-slate-700"
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              {isDark ? "🌙" : "☀️"}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setShowLogoutAlert(true)}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50/70 dark:bg-rose-950/30 px-3.5 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 transition hover:bg-rose-100 dark:hover:bg-rose-950/60"
+          >
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
+            <span>Log Out</span>
           </button>
-
-          {/* Profile Dropdown Menu */}
-          {profileDropdownOpen && (
-            <div className="animate-pop absolute bottom-full left-3 right-3 mb-2 z-50 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-xl">
-              {/* User details header */}
-              <div className="border-b border-slate-100 dark:border-slate-700/80 px-3 py-2.5">
-                <p className="text-xs font-bold text-slate-900 dark:text-white">{displayName}</p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">@{user?.username || "user"}</p>
-              </div>
-
-              <div className="py-1">
-                {/* Dark mode toggle */}
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
-                >
-                  <span className="flex items-center gap-2.5">
-                    {isDark ? "🌙" : "☀️"}
-                    <span>Dark Mode</span>
-                  </span>
-                  <span className={`h-5 w-9 rounded-full transition-colors p-0.5 flex items-center ${isDark ? "bg-emerald-600 justify-end" : "bg-slate-300 dark:bg-slate-600 justify-start"}`}>
-                    <span className="h-4 w-4 rounded-full bg-white shadow-xs block" />
-                  </span>
-                </button>
-
-                {/* Settings link */}
-                <NavLink
-                  to="/settings"
-                  onClick={() => setProfileDropdownOpen(false)}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/60 transition"
-                >
-                  <svg className="h-4 w-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span>Settings</span>
-                </NavLink>
-
-                {/* Log Out button */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileDropdownOpen(false);
-                    setShowLogoutAlert(true);
-                  }}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
-                >
-                  <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                  </svg>
-                  <span>Log Out</span>
-                </button>
-              </div>
-            </div>
-          )}
         </div>
       </aside>
 
@@ -258,60 +200,27 @@ export default function Layout({ children, onAddTransaction, availableCategories
               <span>Add</span>
             </button>
 
-            {/* Profile Dropdown Button on Mobile */}
             <button
               type="button"
-              onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-xs font-bold text-emerald-800 dark:text-emerald-300"
+              onClick={toggleTheme}
+              aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
             >
-              {initials}
+              {isDark ? "🌙" : "☀️"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowLogoutAlert(true)}
+              className="flex items-center gap-1 rounded-lg border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 px-2.5 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400"
+            >
+              <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+              <span>Log Out</span>
             </button>
           </div>
         </header>
-
-        {/* Mobile Dropdown Menu if triggered from mobile header */}
-        {profileDropdownOpen && (
-          <div className="md:hidden animate-pop fixed top-14 right-4 z-50 w-56 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-2 shadow-2xl">
-            <div className="border-b border-slate-100 dark:border-slate-700 px-3 py-2">
-              <p className="text-xs font-bold text-slate-900 dark:text-white">{displayName}</p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{user?.email}</p>
-            </div>
-            <div className="py-1">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"
-              >
-                <span className="flex items-center gap-2">
-                  {isDark ? "🌙" : "☀️"}
-                  <span>Dark Mode</span>
-                </span>
-                <span className="text-[11px] font-bold text-slate-400">{isDark ? "ON" : "OFF"}</span>
-              </button>
-
-              <NavLink
-                to="/settings"
-                onClick={() => setProfileDropdownOpen(false)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700"
-              >
-                <span>⚙️</span>
-                <span>Settings</span>
-              </NavLink>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setProfileDropdownOpen(false);
-                  setShowLogoutAlert(true);
-                }}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40"
-              >
-                <span>🚪</span>
-                <span>Log Out</span>
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* Page Content */}
         <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8">
