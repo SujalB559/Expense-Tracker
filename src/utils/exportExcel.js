@@ -6,7 +6,7 @@ import { getAmount } from "./formatters";
  *  1. "Transactions" — itemized rows + totals summary
  *  2. "Monthly Summary" — month-by-month breakdown (Income, Expense, Savings, Net)
  */
-export function exportTransactionsToExcel(transactions, { filename = "finora-transactions.xlsx" } = {}) {
+export function exportTransactionsToExcel(transactions, { filename = "paisa-track-transactions.xlsx" } = {}) {
   const list = Array.isArray(transactions) ? transactions : [];
 
   // 1. Transactions Sheet

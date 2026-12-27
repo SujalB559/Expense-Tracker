@@ -159,7 +159,7 @@ export default function Login() {
             <span className="text-xl font-bold tracking-tight">रू</span>
           </div>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Finora
+            पैसा Track
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             Log in to manage your daily money in Nepal (Rs.)

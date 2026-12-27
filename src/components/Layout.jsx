@@ -89,7 +89,7 @@ export default function Layout({ children, onAddTransaction, availableCategories
             </div>
             <div>
               <span className="block text-sm font-bold tracking-tight text-slate-900 dark:text-white">
-                Finora
+                पैसा Track
               </span>
               <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 Nepal · NPR (Rs)
@@ -185,7 +185,7 @@ export default function Layout({ children, onAddTransaction, availableCategories
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-xs">
               रू
             </div>
-            <span className="text-sm font-bold text-slate-900 dark:text-white">Finora</span>
+            <span className="text-sm font-bold text-slate-900 dark:text-white">पैसा Track</span>
           </div>
 
           <div className="flex items-center gap-2">

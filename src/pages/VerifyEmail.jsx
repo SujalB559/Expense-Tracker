@@ -97,7 +97,7 @@ export default function VerifyEmail() {
             Email Verification
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Finora Account Security
+            पैसा Track Account Security
           </p>
         </div>
 
@@ -254,7 +254,7 @@ export default function VerifyEmail() {
 
         {/* Footer info */}
         <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
-          Finora · Built for Nepal (NPR · Rs.)
+          पैसा Track · Built for Nepal (NPR · Rs.)
         </p>
       </div>
     </div>
